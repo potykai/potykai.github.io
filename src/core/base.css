@@ -1,0 +1,23 @@
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16121a);--ink:light-dark(#17131a,#f6f1f4);--soft:light-dark(#f2eef1,#241e29);--dim:light-dark(#5e5563,#b7adbd);--hot:#ff4326;--f:Onest,system-ui,sans-serif;--d:'Dela Gothic One',Onest,system-ui,sans-serif;--m:'PT Mono',ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.05;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{min-height:52px;padding:12px 24px;border-radius:16px;font-weight:700;font-size:17px}
+[hidden]{display:none!important}
+.app{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;overflow:hidden auto;overscroll-behavior:contain;color-scheme:light}
+.back{flex:none;align-self:flex-start;min-height:44px;padding:8px 16px;font-weight:700;font-size:15px;position:relative;z-index:60}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.scr{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:8px 24px 40px;max-width:560px;width:100%;margin:auto}
+.scr p{font-size:18px;line-height:1.4;font-weight:500}
+@keyframes thr{to{transform:scale(1.05)}}
+.brk{display:flex;flex-wrap:wrap;gap:8px}.brk span{font-size:14px;font-weight:500;border-radius:999px;padding:6px 12px}
+.shot-view{position:fixed;inset:0;z-index:99;background:#141414;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff}.shot-view p{font-size:15px;line-height:1.35;font-weight:500}.shot-view nav{display:grid;gap:9px;width:100%;max-width:400px;flex:none}.shot-view .btn{background:#fff;color:#111}.shot-view .btn.alt{background:#333;color:#fff}
+/* Telegram на айфоне выключает долгое нажатие для всей страницы, картинке возвращаем */
+.shot-view img{flex:0 1 auto;min-height:0;max-width:100%;object-fit:contain;-webkit-touch-callout:default!important;-webkit-user-select:auto!important;user-select:auto!important}

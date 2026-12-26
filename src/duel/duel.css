@@ -1,0 +1,5 @@
+.duel{display:flex;align-items:center;gap:10px;background:#ffd05a;color:#2a1a10;border-radius:16px;padding:12px 8px 13px 16px;text-align:left;flex:none}
+.duel p,#nm .duel p{flex:1;font:500 16px/1.35 var(--f);overflow-wrap:anywhere}.duel b{display:block;font-weight:900;font-size:18px}
+.duel button{flex:none;width:44px;height:44px;font-size:26px;line-height:1;font-weight:500}
+.fin:has(.duel) .stage{height:min(80vw,39dvh,460px)}
+#kduel:empty,#rvs:empty{display:none}

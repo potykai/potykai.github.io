@@ -1,0 +1,28 @@
+{
+	// id базы сюда допишет сам wrangler при первой выкладке, это не секрет
+	"name": "potykai",
+	"main": "worker.js",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": true,
+	"preview_urls": false,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "potykai",
+			"database_id": "93d94054-d63b-4808-aa73-4aa07400cd0b"
+		}
+	],
+	// 04:00 UTC, то есть 9 утра в Ташкенте
+	"triggers": {
+		"crons": [
+			"0 4 * * *"
+		]
+	},
+	// номер версии, по нему /setup понимает, что уже отработал
+	"version_metadata": {
+		"binding": "VER"
+	},
+	"observability": {
+		"enabled": true
+	}
+}

@@ -1,0 +1,21 @@
+<main id="home">
+<header><h1>Потыкай</h1><p>Три маленькие игры. Поиграй и скажи внизу, что зацепило.</p></header>
+<div class="posters">
+<button class="po p5" data-open="cats"><svg viewBox="0 0 390 310" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="300" cy="120" r="54" fill="#fff0c9"/><path d="M0 196h60v-30h8v-34l3-12 3 12v34h14c0-26 22-40 34-44l2-10 2 10c12 4 34 18 34 44h12v-34l3-12 3 12v34h8v30h204v60H0z" fill="#d9776a"/><g id="hubgal"></g><path d="M0 210h390v100H0z" fill="#2f8fa8"/><path d="M20 226h60M120 236h80M30 256h50M150 262h70" stroke="#8fd0da" stroke-width="3" stroke-linecap="round"/><path d="M196 262h194v48H196z" fill="#6b3a30"/><path d="M196 254h194v10H196z" fill="#8c5144"/><g id="hubcats"></g><g id="hubtr"></g></svg><h2>Коты Стамбула</h2><span>Мурчи, воруй рыбу, найди дом</span><b>Стать котом</b></button>
+
+<button class="po p2" data-open="night"><svg viewBox="0 0 390 310" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0 270h390v40H0z" fill="#17121f"/><path d="M196 40h150v270H196z" fill="#221a2e"/><path d="M208 52h126v258H208z" fill="#000"/><path d="M228 310c0-60 12-84 42-90 30 6 44 30 44 90z" fill="#15101d"/><ellipse cx="271" cy="172" rx="38" ry="48" fill="#cfc4b4"/><circle cx="256" cy="158" r="8" fill="#000"/><circle cx="286" cy="158" r="8" fill="#000"/><circle cx="256" cy="158" r="2.6" fill="#fff"/><circle cx="286" cy="158" r="2.6" fill="#fff"/><path d="M240 178c20 14 42 14 62 0-2 34-60 34-62 0z" fill="#3a0710"/><path d="M244 181c18 11 36 11 54 0l-2 7c-16 8-34 8-50 0zM248 194c14 8 32 8 46 0" fill="#fff" stroke="#3a0710" stroke-width="1.5"/><path d="M264 220l7 60 7-60z" fill="#b3162b"/></svg><h2>Ночное дежурство</h2><span>Держи прод живым, а дверь закрытой</span><b>Заступить</b></button>
+<button class="po p3" data-open="bill"><svg viewBox="0 0 390 310" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M196 0h176v26H196z" fill="#2b2b2b"/><path d="M204 16h160v6H204z" fill="#000"/><path d="M212 20h144v262l-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6z" fill="#b9b9b4" transform="translate(5 6)"/><path d="M212 20h144v262l-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6z" fill="#fdfcfa"/><g font-family="PT Mono,monospace" font-size="9" fill="#2c2c2c"><text x="284" y="46" text-anchor="middle" font-size="12">ООО «НЕРВЫ»</text><text x="284" y="60" text-anchor="middle">КАССОВЫЙ ЧЕК</text><path d="M221 68h126" stroke="#2c2c2c" stroke-dasharray="4 2"/><text x="221" y="83">1. СОЗВОН ЛИШНИЙ 1Ч</text><text x="347" y="95" text-anchor="end">=18.00</text><text x="221" y="110">2. ДЕДЛАЙН ВЕСОВОЙ</text><text x="347" y="122" text-anchor="end">=25.00</text><text x="221" y="137">ВОЗВРАТ: КОТ 1ШТ</text><text x="347" y="149" text-anchor="end">-20.00</text><path d="M221 158h126" stroke="#2c2c2c" stroke-dasharray="4 2"/><text x="221" y="178" font-size="15">ИТОГ</text><text x="347" y="178" text-anchor="end" font-size="15">=23.00</text><text x="221" y="194">ОПЛАТА</text><text x="347" y="194" text-anchor="end">НЕРВАМИ</text></g><path d="M240 206v44M245 206v44M252 206v44M256 206v44M264 206v44M270 206v44M275 206v44M283 206v44M288 206v44M296 206v44M300 206v44M308 206v44M315 206v44M320 206v44M328 206v44" stroke="#2c2c2c" stroke-width="2.4"/></svg><h2>Чек дня</h2><span>Кассир пробивает твой день. Чек на полном серьёзе</span><b>На кассу</b></button>
+</div>
+<div id="hubthx"></div>
+<section id="res">
+<h2>Что зацепило</h2><p id="verdict">Сыграй хотя бы в два, и тут появится лидер.</p>
+<div id="rows"></div>
+<button class="btn" id="copy">Скопировать итоги и отправить другу</button>
+<p class="fine">Игра считает нажатия, чтобы стать лучше. Без имён, твои записи в чеке остаются у тебя.</p>
+</section>
+</main>
+
+<div id="ask" hidden>
+<div role="dialog" aria-label="Оценка"><h2>Ну как?</h2><p>Первое ощущение, без анализа.</p><nav><button class="btn" data-r="2">Хочу ещё</button><button class="btn" data-r="1">Нормально</button><button class="btn" data-r="0">Мимо</button></nav></div>
+</div>
+
