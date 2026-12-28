@@ -1,10 +1,11 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { DatabaseSync } from 'node:sqlite';
 import worker, { parse, hookSecret } from '../server/worker.js';
-import { CHAPTERS as NAMES } from '../server/report.js';
+import { CHAPTERS as NAMES, ENDINGS } from '../server/report.js';
 import { today, shiftDay } from '../server/time.js';
 import { sign, whoIs, checkBill } from '../server/pay.js';
 import { CHAPTERS } from '../src/games/cats/story.js';
+import { PHONE, NOIR } from '../src/games/detective/ends.js';
 import { tagged } from '../src/core/telegram.js';
 
 const SITE = 'https://potykai.github.io';
@@ -83,6 +84,9 @@ describe('сервер', () => {
         ['step', 'cats', 11],
         ['end', 'cats', 3],
         ['rate', 'cats', 2],
+        ['play', 'phone', 0],
+        ['start', 'phone', 0],
+        ['end', 'phone', 1],
       ],
       'friend',
     );
@@ -94,6 +98,7 @@ describe('сервер', () => {
     expect(t).toContain('открыли 2, начали 2, дошли до конца 1 (50%)');
     expect(t).toContain('чаще бросают здесь: кафе');
     expect(t).toContain('«хочу ещё» 1');
+    expect(t).toContain('чаще всего концовка: Двести соседей');
     expect(t).toContain('позвали друзья: 1');
     expect(t).not.toMatch(/Чек дня|undefined|NaN/);
   });
@@ -110,9 +115,9 @@ describe('сервер', () => {
     await write('/stats', 7);
     await write('/stats', 8);
     expect(sent.at(-1).chat_id).toBe(8);
-    expect(sent.at(-1).text).toContain('Три маленькие игры');
+    expect(sent.at(-1).text).toContain('Пять маленьких игр');
     await write('/link insta', 8);
-    expect(sent.at(-1).text).toContain('Три маленькие игры');
+    expect(sent.at(-1).text).toContain('Пять маленьких игр');
     await write('/link Insta', 7);
     expect(sent.at(-1).text).toContain('startapp=night_insta');
   });
@@ -183,7 +188,7 @@ describe('сервер', () => {
       await write('/stats', 7);
       expect(sent.at(-1).text).toMatch(/Никто не заходил|заплатили 1, всего звёзд 50/);
       await write('/refund', 8);
-      expect(sent.at(-1).text).toContain('Три маленькие игры');
+      expect(sent.at(-1).text).toContain('Пять маленьких игр');
       await write('/refund', 7);
       expect(sent.at(-1).text).toContain('№1, 27.12, 50 звёзд');
       reject = 'refundStarPayment';
@@ -288,6 +293,7 @@ describe('сервер', () => {
     expect(today(Date.parse('2026-12-31T19:30:00Z'))).toBe('2027-01-01');
     expect(shiftDay('2027-01-01', -1)).toBe('2026-12-31');
   });
+  it('концовки в отчёте совпадают с играми', () => expect(ENDINGS).toEqual({ phone: Object.values(PHONE), noir: Object.values(NOIR) }));
   it('главы в отчёте совпадают с историей', () => expect(NAMES.length).toBe(CHAPTERS.length));
   it('метки в ссылках', () => {
     expect(tagged('night_insta')).toEqual({ game: 'night', from: 'insta' });

@@ -4,9 +4,11 @@ import { store } from '../core/store.js';
 import { plural } from '../core/util.js';
 import { nav } from '../core/nav.js';
 import { track } from '../core/stats.js';
-import { catG } from '../shared/cat-svg.js';
+import { cat, catG } from '../shared/cat-svg.js';
 const APPS = [
   { id: 'cats', n: 'Коты Стамбула', c: '#e0703c' },
+  { id: 'phone', n: 'Чужой телефон', c: '#2f5aa8' },
+  { id: 'noir', n: 'Кот-детектив', c: '#c9a52a' },
   { id: 'night', n: 'Ночное дежурство', c: '#8d3fae' },
   { id: 'bill', n: 'Чек дня', c: '#7a7a76' },
 ];
@@ -18,6 +20,7 @@ const fmt = (s) => (s < 60 ? s + ' с' : Math.floor(s / 60) + ' мин' + (s % 6
 /** games: {id: {mount, leave}} */
 export function createHub(games) {
   $('#hubcats').innerHTML = catG(3, 1, 206, 170, 0.74) + catG(0, 0, 276, 146, 0.95) + catG(1, -1, 346, 182, 0.63);
+  $('#hubnoir').innerHTML = cat(1).replace('class="cat"', 'class="cat" x="186" y="78" width="196" height="222"');
   function results() {
     const max = Math.max(60, ...APPS.map((a) => st(a.id).sec));
     $('#rows').innerHTML = APPS.map((a) => {

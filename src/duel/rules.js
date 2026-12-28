@@ -1,5 +1,6 @@
 // Вызов другу: результат и имя едут прямо в ссылке, поэтому сервер не нужен. Без экрана, проверяется тестами.
 import { ENDS } from '../games/cats/life.js';
+import { PHONE, NOIR } from '../games/detective/ends.js';
 import { plural } from '../core/util.js';
 
 export const APP = 'https://t.me/potykai_bot/play';
@@ -38,6 +39,16 @@ const GAMES = {
     sum: (me, he) => (me < he ? 'Твой день спокойнее.' : me > he ? 'Твой день тяжелее.' : 'Дни вышли одинаковые.'),
   },
 };
+const story = (all, text, ask) => ({
+  ok: (v) => Object.hasOwn(all, v),
+  show: (v) => all[v],
+  text: (v) => text.replace('*', `«${all[v]}»`),
+  ask,
+  sum: (me, he) => (me === he ? 'Концовка одна на двоих.' : 'История одна, а концовки разные.'),
+});
+GAMES.phone = story(PHONE, 'В такси лежал чужой телефон. У меня вышло так: *. А что сделаешь ты?', 'А что сделаешь ты?');
+GAMES.noir = story(NOIR, 'Кот-детектив. Моя концовка: *. А ты узнаешь, чья это бусина?', 'А ты узнаешь, чья это бусина?');
+const WORDS = new Set(['cats', 'phone', 'noir']); // результат словом, а не числом
 export const rules = (g) => GAMES[g];
 
 /** Имя чужое, приходит из ссылки: короткое и без служебных символов. */
@@ -67,7 +78,7 @@ export function decode(p) {
   const m = /^([a-z]+)-([a-z0-9]+)(?:-([\w-]+))?$/.exec(p || ''),
     G = m && Object.hasOwn(GAMES, m[1]) && GAMES[m[1]];
   if (!G) return null;
-  const v = m[1] === 'cats' ? m[2] : /^m?\d+$/.test(m[2]) ? Number(m[2].replace('m', '-')) : NaN;
+  const v = WORDS.has(m[1]) ? m[2] : /^m?\d+$/.test(m[2]) ? Number(m[2].replace('m', '-')) : NaN;
   if (!G.ok(v)) return null;
   let name = '';
   try {

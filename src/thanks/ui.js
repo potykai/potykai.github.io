@@ -23,7 +23,7 @@ export async function startThanks() {
   if (!can()) return;
   const hub = () =>
     ($('#hubthx').innerHTML =
-      `<button class="po p6" data-thanks="">${poster()}<h2>${gift() ? `Спасибо${myName('') ? ', ' + esc(myName('')) : ''}!` : 'Сказать спасибо'}</h2><span>${gift() ? 'Подарки уже в играх' : 'Звёздами. В ответ подарок в каждую игру'}</span><b>${gift() ? 'Ещё разок' : 'Угостить кота'}</b></button>`);
+      `<button class="po p6" data-thanks="">${poster()}<h2>${gift() ? `Спасибо${myName('') ? ', ' + esc(myName('')) : ''}!` : 'Сказать спасибо'}</h2><span>${gift() ? 'Подарки уже в играх' : 'Звёздами. В ответ три подарка'}</span><b>${gift() ? 'Ещё разок' : 'Угостить кота'}</b></button>`);
   onGift(hub);
   try {
     setGift((await ask('/me')).gift === true);
@@ -50,7 +50,7 @@ const close = () => {
 function choose(note = '') {
   busy = false;
   $('#thxb').innerHTML =
-    `<h2>Сказать спасибо</h2><p>${gift() ? 'Подарок у тебя уже есть. Это просто ещё одно спасибо.' : 'Игры бесплатные и такими останутся. А за спасибо подарок в каждую:'}</p>${gift() ? '' : gifts()}${note ? `<p class="no">${note}</p>` : ''}<nav>${SUMS.map(([a, t]) => `<button class="btn" data-sum="${a}"><span>${t}</span><span>${a} звёзд</span></button>`).join('')}<button class="btn" data-x>Не сейчас</button></nav><small>Чтобы вернуть подарок на другом телефоне, запомним твой аккаунт Telegram.</small>`;
+    `<h2>Сказать спасибо</h2><p>${gift() ? 'Подарок у тебя уже есть. Это просто ещё одно спасибо.' : 'Игры бесплатные и такими останутся. А за спасибо три подарка:'}</p>${gift() ? '' : gifts()}${note ? `<p class="no">${note}</p>` : ''}<nav>${SUMS.map(([a, t]) => `<button class="btn" data-sum="${a}"><span>${t}</span><span>${a} звёзд</span></button>`).join('')}<button class="btn" data-x>Не сейчас</button></nav><small>Чтобы вернуть подарок на другом телефоне, запомним твой аккаунт Telegram.</small>`;
 }
 function done() {
   setGift(true);

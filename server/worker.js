@@ -9,7 +9,7 @@ const SITE = 'https://potykai.github.io';
 const GAME = SITE + '/';
 const APP = 'https://t.me/potykai_bot/play';
 const EVENTS = new Set(['open', 'play', 'start', 'step', 'end', 'call', 'photo', 'rate', 'thx']);
-const GAMES = new Set(['', 'cats', 'night', 'bill']);
+const GAMES = new Set(['', 'cats', 'night', 'bill', 'phone', 'noir']);
 const SRC = /^[a-z0-9]{1,16}$/;
 
 const TABLES = [
@@ -92,6 +92,8 @@ const buttons = (src) => ({
   reply_markup: {
     inline_keyboard: [
       ['Коты Стамбула', 'cats'],
+      ['Чужой телефон', 'phone'],
+      ['Кот-детектив', 'noir'],
       ['Ночное дежурство', 'night'],
       ['Чек дня', 'bill'],
     ].map(([text, g]) => [{ text, web_app: { url: `${GAME}?go=${g}_${src}` } }]),
@@ -120,7 +122,14 @@ async function shop(req, env, pay) {
 }
 
 const adminId = (env) => env.DB.prepare("SELECT v FROM meta WHERE k = 'admin'").first('v');
-const GAME_NAME = { cats: 'Коты Стамбула', night: 'Ночное дежурство', bill: 'Чек дня', '': 'главная' };
+const GAME_NAME = {
+  cats: 'Коты Стамбула',
+  phone: 'Чужой телефон',
+  noir: 'Кот-детектив',
+  night: 'Ночное дежурство',
+  bill: 'Чек дня',
+  '': 'главная',
+};
 async function paid(env, m) {
   const n = await save(env.DB, m.successful_payment, m.from.id);
   if (!n) return;
@@ -128,7 +137,7 @@ async function paid(env, m) {
   const { a, g } = checkBill(m.successful_payment),
     admin = await adminId(env);
   await Promise.allSettled([
-    send(env, m.chat.id, 'Спасибо! Подарок уже во всех трёх играх: золотой колокольчик, именная кружка и печать на чеке.'),
+    send(env, m.chat.id, 'Спасибо! Подарки уже в играх: золотой колокольчик, именная кружка и печать на чеке.'),
     admin && send(env, admin, `Кто-то сказал спасибо: ${a} звёзд.\nОткуда: ${GAME_NAME[g]}. Платёж №${n}\nВернуть: /refund ${n}`),
   ]);
 }
@@ -208,7 +217,7 @@ async function hook(req, env) {
       env,
       m.chat.id,
       SRC.test(s)
-        ? `Ссылки с меткой «${s}»\n\nВсе игры:\n${APP}?startapp=go_${s}\n\nКоты:\n${APP}?startapp=cats_${s}\n\nНочное дежурство:\n${APP}?startapp=night_${s}\n\nЧек дня:\n${APP}?startapp=bill_${s}`
+        ? `Ссылки с меткой «${s}»\n\nВсе игры:\n${APP}?startapp=go_${s}\n\nКоты:\n${APP}?startapp=cats_${s}\n\nЧужой телефон:\n${APP}?startapp=phone_${s}\n\nКот-детектив:\n${APP}?startapp=noir_${s}\n\nНочное дежурство:\n${APP}?startapp=night_${s}\n\nЧек дня:\n${APP}?startapp=bill_${s}`
         : 'Напиши метку латиницей, до 16 букв и цифр. Например: /link insta',
     );
     return new Response('ok');
@@ -233,7 +242,7 @@ async function hook(req, env) {
   await send(
     env,
     m.chat.id,
-    'Три маленькие игры.\n\nСтать котом в Стамбуле, пережить ночь на проде или пробить на кассе свой день. Что потыкаем?',
+    'Пять маленьких игр.\n\nРазгадать чужой телефон, помочь коту-детективу, стать котом в Стамбуле, пережить ночь на проде или пробить на кассе свой день. Что потыкаем?',
     buttons(src),
   );
   return new Response('ok');

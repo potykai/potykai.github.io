@@ -2,7 +2,7 @@
 import { today } from './time.js';
 
 export const SUMS = [15, 50, 150];
-const GAMES = new Set(['', 'cats', 'night', 'bill']);
+const GAMES = new Set(['', 'cats', 'night', 'bill', 'phone', 'noir']);
 const DAY = 864e5;
 
 const hmac = async (key, text) => {

@@ -16,7 +16,7 @@ function fullscreen(file, caption) {
     can = !!navigator.canShare?.({ files: [file] }),
     d = document.createElement('div');
   d.className = 'shot-view';
-  d.innerHTML = `<img alt="Картинка"><p>${can ? 'Чтобы осталась в галерее, жми «Сохранить» и выбери «Сохранить изображение»' : 'Зажми картинку пальцем, чтобы сохранить. Не выходит? Сделай скриншот'}</p><nav>${can ? `${caption ? '<button class="btn" data-s="1">Отправить с подписью</button>' : ''}<button class="btn" data-s="0">Сохранить</button>` : ''}<button class="btn alt">Закрыть</button></nav>`;
+  d.innerHTML = `<img alt="Картинка"><p>${can ? 'Чтобы осталась в галерее, жми «Сохранить» и выбери «Сохранить изображение»' : 'Зажми картинку пальцем, чтобы сохранить. Не выходит? Сделай скриншот'}</p><nav>${can ? `${caption ? '<button class="btn" data-s="1">Отправить другу</button>' : ''}<button class="btn" data-s="0">Сохранить</button>` : ''}<button class="btn alt">Закрыть</button></nav>`;
   d.querySelector('img').src = url;
   d.onclick = async (e) => {
     const b = e.target.closest('button');

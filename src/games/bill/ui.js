@@ -247,7 +247,7 @@ $('#rsave').onclick = async (e) => {
     await saveImage('chek-' + meta[0] + '.png', photo(rc), caption('bill', total()));
   } catch {
     b.textContent = 'Не сохранилось';
-    setTimeout(() => (b.textContent = 'Чек картинкой'), 1800);
+    setTimeout(() => (b.textContent = 'Кинуть чек другу'), 1800);
   }
   b.disabled = false;
 };

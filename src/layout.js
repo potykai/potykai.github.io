@@ -10,4 +10,8 @@ import bill from './games/bill/bill.html?raw';
 import cats from './games/cats/cats.html?raw';
 
 const app = (id, html) => `<section class="app" id="a-${id}" hidden>${html}</section>`;
-document.body.insertAdjacentHTML('afterbegin', hub + app('night', night) + app('bill', bill) + app('cats', cats));
+const det = '<button class="back" data-back>‹ Назад</button><div class="det"></div>';
+document.body.insertAdjacentHTML(
+  'afterbegin',
+  hub + app('night', night) + app('bill', bill) + app('cats', cats) + app('phone', det) + app('noir', det),
+);

@@ -1,9 +1,9 @@
 # Потыкай
 
-Три маленькие игры в браузере: **Коты Стамбула**, **Ночное дежурство**, **Чек дня**.
+Пять маленьких игр в браузере: **Коты Стамбула**, **Чужой телефон**, **Кот-детектив**, **Ночное дежурство**, **Чек дня**.
 
 - Сайт: https://potykai.github.io/
-- Telegram: https://t.me/potykai_bot/play (`?startapp=cats`, `night`, `bill`)
+- Telegram: https://t.me/potykai_bot/play (`?startapp=cats`, `phone`, `noir`, `night`, `bill`)
 
 ## Запуск
 
@@ -38,6 +38,7 @@ src/
     puzzle.js            рассадка по домикам (без экрана), puzzle-ui.js её экран
     map.js, album.js     карта и альбом
     game.js              ведёт игрока по главам и показывает финал
+  games/detective/       stage.js обложка и финал, phone.js «Чужой телефон», noir.js «Кот-детектив», ends.js концовки
   duel/                  вызов другу: rules.js ссылка и тексты, ui.js плашка и отправка
   thanks/                «спасибо» звёздами: ui.js окно и оплата, gift.js есть ли подарок
   config.js              адрес сервера статистики, core/stats.js счётчик

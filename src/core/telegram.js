@@ -7,7 +7,7 @@ export const startParam = () => {
 };
 /** Ссылка с меткой: night_insta откроет ночную игру и скажет, что человек пришёл из инсты. go_insta откроет главную. */
 export function tagged(p) {
-  const m = /^(go|cats|night|bill)_([a-z0-9]{1,16})$/.exec(p || '');
+  const m = /^(go|cats|night|bill|phone|noir)_([a-z0-9]{1,16})$/.exec(p || '');
   return m && { game: m[1] === 'go' ? '' : m[1], from: m[2] };
 }
 /** ready: вызывается, когда Telegram ответил и известно, кто играет. */

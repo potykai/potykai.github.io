@@ -1,12 +1,15 @@
 import { describe, it, expect } from 'vitest';
 import { encode, decode, link, rules, shift, cleanName } from '../src/duel/rules.js';
 import { ENDS } from '../src/games/cats/life.js';
+import { PHONE, NOIR } from '../src/games/detective/ends.js';
 
 describe('вызов другу', () => {
   it('результат и имя переживают дорогу через ссылку', () => {
     const cases = [
       ...[0, 10, 240, 360, 370, 1800].map((v) => ['night', v]),
       ...Object.keys(ENDS).map((v) => ['cats', v]),
+      ...Object.keys(PHONE).map((v) => ['phone', v]),
+      ...Object.keys(NOIR).map((v) => ['noir', v]),
       ...[0, 4700, 4750, -1200].map((v) => ['bill', v]),
     ];
     for (const [g, v] of cases)
@@ -41,6 +44,8 @@ describe('вызов другу', () => {
       'night-1e3',
       'cats-constructor',
       'cats-zzz',
+      'phone-zzz',
+      'noir-1',
       'constructor-1',
       'bill-99999999999',
       'night-240-',

@@ -1,6 +1,6 @@
 // Отчёт за день обычным текстом
 import { shiftDay } from './time.js';
-const NAMES = { cats: 'Коты Стамбула', night: 'Ночное дежурство', bill: 'Чек дня' };
+const NAMES = { cats: 'Коты Стамбула', phone: 'Чужой телефон', noir: 'Кот-детектив', night: 'Ночное дежурство', bill: 'Чек дня' };
 const FROM = { friend: 'позвали друзья', bot: 'из чата с ботом', tg: 'открыли в Telegram', web: 'с сайта' };
 // порядок глав как в src/games/cats/story.js, совпадение проверяет тест
 export const CHAPTERS = [
@@ -17,6 +17,11 @@ export const CHAPTERS = [
   'последний вечер',
   'финал',
 ];
+// концовки детективов, порядок как в src/games/detective/ends.js, совпадение проверяет тест
+export const ENDINGS = {
+  phone: ['Поезд ушёл', 'Двести соседей', 'Ложный след', 'Не моё дело', 'Он сказал спасибо', 'Дежурная часть', 'Машина 417'],
+  noir: ['Мимо крюка', 'Дело закрыто', 'Чёрная, с жёлтыми глазами', 'Честный сыщик', 'Крайняя', 'Не та лапа', 'Грязные лапы'],
+};
 
 export async function report(db, d) {
   const all = async (q, ...a) =>
@@ -45,6 +50,10 @@ export async function report(db, d) {
         d,
       )
     )[0];
+  const fin = await all(
+    "SELECT g, v, COUNT(*) c FROM ev WHERE d = ? AND n = 'end' AND g IN ('phone', 'noir') GROUP BY g, v ORDER BY c DESC, v",
+    d,
+  );
   const thx = (await all('SELECT COUNT(*) c, COALESCE(SUM(a), 0) s FROM pay WHERE d = ? AND back = 0', d))[0],
     look = await one("SELECT COUNT(DISTINCT u) c FROM ev WHERE d = ? AND n = 'thx'", d);
   const n = (g, k) => ev.find((x) => x.g === g && x.n === k)?.c ?? 0;
@@ -58,6 +67,7 @@ export async function report(db, d) {
         `${NAMES[g]}`,
         `  открыли ${n(g, 'play')}, начали ${s}, дошли до конца ${e}` + (s ? ` (${Math.min(100, Math.round((e / s) * 100))}%)` : ''),
         `  позвали друга ${n(g, 'call')}, взяли картинку ${n(g, 'photo')}` + (love ? `, «хочу ещё» ${love}` : ''),
+        ENDINGS[g] && e ? `  чаще всего концовка: ${ENDINGS[g][fin.find((x) => x.g === g)?.v] ?? 'неизвестна'}` : '',
         g === 'cats' && stop ? `  чаще бросают здесь: ${CHAPTERS[stop.m] ?? 'глава ' + stop.m}` : '',
       ]
         .filter(Boolean)
